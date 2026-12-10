@@ -1,12 +1,12 @@
-🎯 AI Interview  Platform
+🎯 AI Interview Platform
 
-A web-based Interview  Platform developed using Python and FastAPI. This project helps students and job seekers prepare for technical interviews by practicing questions, submitting answers, evaluating performance, and tracking interview history.
+A web-based interview preparation platform developed using Python and FastAPI. It helps students and job seekers prepare for technical interviews by practicing questions, submitting answers, evaluating performance, and tracking interview history.
 
 🚀 Project Overview
 
-The AI Interview Platform provides an interactive environment for candidates to improve their technical interview skills.
+AI Interview Platform provides an interactive environment for candidates to improve their technical interview skills.
 
-Users can register, log in, select interview categories, practice questions, submit answers, view results, and track their previous interview attempts.
+Users can register, log in, select interview categories, practice questions, submit answers, view results, and track previous interview attempts.
 
 ✨ Features
 
@@ -93,17 +93,15 @@ python -m venv venv
 
 4. Activate Virtual Environment
 
-For Windows:
-
 venv\Scripts\activate
 
-5. Install Required Packages
+5. Install Dependencies
 
 pip install -r requirements.txt
 
 6. Configure MySQL Database
 
-Create the database in MySQL:
+Create the database:
 
 CREATE DATABASE ai_interview_db;
 
@@ -111,12 +109,10 @@ Configure your MySQL connection details in "database.py".
 
 7. Create Database Tables
 
-Run:
-
 python create_db.py
 python create_tables.py
 
-8. Start the Application
+8. Run the Application
 
 uvicorn main:app --reload
 
@@ -126,9 +122,9 @@ http://127.0.0.1:8000
 
 🎯 Project Objective
 
-The objective of this project is to help students and job seekers improve their technical interview preparation through an interactive web application.
+The main objective of AI Interview Platform is to help students and job seekers improve their technical interview preparation through an interactive web application.
 
-It provides an opportunity to practice interview questions, evaluate answers, review performance, and build confidence before attending real-world interviews.
+It helps candidates practice interview questions, evaluate answers, review performance, and build confidence before attending real-world interviews.
 
 🔮 Future Enhancements
 
@@ -138,14 +134,10 @@ It provides an opportunity to practice interview questions, evaluate answers, re
 - AI-Based Feedback
 - Mock Interview Sessions
 
-👨‍💻 Developer
+👨‍💻 Technologies
 
-AI Interview Practice Platform
-
-Developed using Python, FastAPI, MySQL, SQLAlchemy, HTML, CSS, and JavaScript.
+Python | FastAPI | MySQL | SQLAlchemy | HTML | CSS | JavaScript
 
 ---
 
-⭐ If you find this project useful, feel free to explore the repository!
-
-Practice Today, Perform Better Tomorrow!
+AI Interview Platform – Practice Today, Perform Better Tomorrow!
