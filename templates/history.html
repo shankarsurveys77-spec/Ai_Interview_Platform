@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Interview History | InterviewPro{% endblock %}
+
+{% block content %}
+
+<section class="history-section">
+
+    <div class="container">
+
+        <div class="history-header">
+
+            <div>
+                <span class="tag">YOUR ACTIVITY</span>
+                <h1>Interview History</h1>
+                <p>Review your previous interview practice attempts.</p>
+            </div>
+
+            <a href="/dashboard" class="btn btn-primary">
+                New Practice
+            </a>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Category</th>
+                        <th>Question</th>
+                        <th>Date</th>
+                        <th>Result</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in interviews %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td>
+                            <span class="category-badge">
+                                {{ item.category }}
+                            </span>
+                        </td>
+
+                        <td>{{ item.question }}</td>
+
+                        <td>
+                            {{ item.created_at.strftime('%d-%m-%Y') }}
+                        </td>
+
+                        <td>
+                            {% if item.score is not none %}
+                                {{ item.score }}/100
+                            {% else %}
+                                Not evaluated
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            <div class="table-actions">
+
+                                <a href="/result/{{ item.id }}" class="table-link">
+                                    View
+                                </a>
+
+                                <form
+                                    action="/history/{{ item.id }}/delete"
+                                    method="POST"
+                                >
+
+                                    <button type="submit" class="delete-link">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            No interview history available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

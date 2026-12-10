@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Answer | InterviewPro{% endblock %}
+
+{% block content %}
+
+<section class="result-section">
+    <div class="container">
+
+        <div class="result-card">
+
+            <h1>Edit Your Answer</h1>
+
+            <h3>{{ interview.category }}</h3>
+
+            <p><strong>Question:</strong></p>
+
+            <div class="answer-box">
+                {{ interview.question }}
+            </div>
+
+            {% if error %}
+                <p style="color:red;">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST"
+                  action="/result/{{ interview.id }}/edit">
+
+                <label><strong>Your Answer</strong></label>
+
+                <textarea name="answer"
+                          rows="8"
+                          required>{{ interview.answer }}</textarea>
+
+                <div class="result-actions">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Update Answer
+                    </button>
+
+                    <a href="/result/{{ interview.id }}"
+                       class="btn btn-light">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

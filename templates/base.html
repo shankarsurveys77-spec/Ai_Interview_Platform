@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}AI Interview Platform{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">AI</span>
+                InterviewPro
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="/">Home</a>
+
+                {% if request.cookies.get('session_token') %}
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/history">History</a>
+
+                    <form action="/logout" method="POST" class="logout-form">
+                        <button type="submit" class="btn btn-outline">
+                            Logout
+                        </button>
+                    </form>
+
+                {% else %}
+                    <a href="/login">Login</a>
+                    <a href="/register" class="btn btn-primary">
+                        Get Started
+                    </a>
+                {% endif %}
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 InterviewPro. Practice today, succeed tomorrow.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Login | InterviewPro{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <div class="auth-heading">
+
+            <div class="auth-logo">AI</div>
+
+            <span class="tag">WELCOME BACK</span>
+
+            <h1>Login to your account</h1>
+
+            <p>Continue your interview preparation.</p>
+
+        </div>
+
+        {% if error %}
+        <div class="alert alert-error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form action="/login" method="POST">
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your registered email"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+                Login
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <a href="/register">Create account</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

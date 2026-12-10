@@ -1,0 +1,292 @@
+{% extends "base.html" %}
+
+{% block title %}Home | InterviewPro{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <span class="tag">YOUR CAREER STARTS HERE</span>
+
+            <h1>
+                Prepare Smarter.
+                <span>Interview Better.</span>
+            </h1>
+
+            <p>
+                Practice technical and HR interview questions.
+                Improve your confidence and prepare for your dream job.
+            </p>
+
+            <div class="hero-buttons">
+
+                {% if user %}
+                    <a href="/dashboard" class="btn btn-primary">
+                        Go to Dashboard
+                    </a>
+                {% else %}
+                    <a href="/register" class="btn btn-primary">
+                        Start Practicing
+                    </a>
+
+                    <a href="/login" class="btn btn-light">
+                        Login
+                    </a>
+                {% endif %}
+
+            </div>
+
+            <div class="hero-features">
+                <span>✓ Technical Practice</span>
+                <span>✓ HR Questions</span>
+                <span>✓ Track Your History</span>
+            </div>
+
+        </div>
+
+
+        <!-- INTERVIEW PREPARATION CARD -->
+        <div class="hero-card">
+
+            <div class="hero-card-top">
+                <span class="status-dot"></span>
+                Interview Preparation
+            </div>
+
+            <div class="practice-icon">✦</div>
+
+            <h2>Ready for your next interview?</h2>
+
+            <p>
+                Build your skills with structured interview practice.
+            </p>
+
+
+            <!-- PYTHON -->
+            <div class="progress-item">
+
+                <div class="progress-label">
+                    <span>Python</span>
+
+                    {% if user %}
+                        <span>{{ category_stats["Python"].score }}/10</span>
+                    {% else %}
+                        <a href="/login">Practice →</a>
+                    {% endif %}
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill {{ category_stats['Python'].score_class if user else 'score-not-started' }}"
+                         style="width: {{ category_stats['Python'].percentage if user else 0 }}%;">
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- SQL -->
+            <div class="progress-item">
+
+                <div class="progress-label">
+                    <span>SQL</span>
+
+                    {% if user %}
+                        <span>{{ category_stats["SQL"].score }}/10</span>
+                    {% else %}
+                        <a href="/login">Practice →</a>
+                    {% endif %}
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill {{ category_stats['SQL'].score_class if user else 'score-not-started' }}"
+                         style="width: {{ category_stats['SQL'].percentage if user else 0 }}%;">
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- FASTAPI -->
+            <div class="progress-item">
+
+                <div class="progress-label">
+                    <span>FastAPI</span>
+
+                    {% if user %}
+                        <span>{{ category_stats["FastAPI"].score }}/10</span>
+                    {% else %}
+                        <a href="/login">Practice →</a>
+                    {% endif %}
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill {{ category_stats['FastAPI'].score_class if user else 'score-not-started' }}"
+                         style="width: {{ category_stats['FastAPI'].percentage if user else 0 }}%;">
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- HR -->
+            <div class="progress-item">
+
+                <div class="progress-label">
+                    <span>HR Interview</span>
+
+                    {% if user %}
+                        <span>{{ category_stats["HR"].score }}/10</span>
+                    {% else %}
+                        <a href="/login">Practice →</a>
+                    {% endif %}
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill {{ category_stats['HR'].score_class if user else 'score-not-started' }}"
+                         style="width: {{ category_stats['HR'].percentage if user else 0 }}%;">
+                    </div>
+                </div>
+
+            </div>
+
+            {% if user %}
+                <p class="progress-note">
+                    Your average interview practice scores
+                </p>
+            {% else %}
+                <p class="progress-note">
+                    Login to track your practice progress.
+                </p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORY SECTION -->
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="tag">PRACTICE CATEGORIES</span>
+
+            <h2>Choose Your Interview Category</h2>
+
+            <p>
+                Prepare for different types of interview questions.
+            </p>
+
+        </div>
+
+
+        <div class="category-grid">
+
+
+            <!-- PYTHON -->
+            <a href="/interview/Python" class="category-card">
+
+                <div class="category-icon purple">Py</div>
+
+                <h3>Python</h3>
+
+                <p>
+                    Core Python, OOP, functions and coding concepts.
+                </p>
+
+                <span class="card-link">Start Practice →</span>
+
+            </a>
+
+
+            <!-- SQL -->
+            <a href="/interview/SQL" class="category-card">
+
+                <div class="category-icon green">SQL</div>
+
+                <h3>SQL</h3>
+
+                <p>
+                    Queries, joins, database concepts and commands.
+                </p>
+
+                <span class="card-link">Start Practice →</span>
+
+            </a>
+
+
+            <!-- FASTAPI -->
+            <a href="/interview/FastAPI" class="category-card">
+
+                <div class="category-icon orange">API</div>
+
+                <h3>FastAPI</h3>
+
+                <p>
+                    REST APIs, routes, models and backend development.
+                </p>
+
+                <span class="card-link">Start Practice →</span>
+
+            </a>
+
+
+            <!-- HR -->
+            <a href="/interview/HR" class="category-card">
+
+                <div class="category-icon blue">HR</div>
+
+                <h3>HR Interview</h3>
+
+                <p>
+                    Self introduction, strengths and career questions.
+                </p>
+
+                <span class="card-link">Start Practice →</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+
+    <div class="container cta-content">
+
+        <h2>
+            Your next opportunity starts with preparation.
+        </h2>
+
+        <p>
+            Register today and start practicing.
+        </p>
+
+        {% if user %}
+            <a href="/dashboard" class="btn btn-white">
+                Go to Dashboard
+            </a>
+        {% else %}
+            <a href="/register" class="btn btn-white">
+                Create Free Account
+            </a>
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

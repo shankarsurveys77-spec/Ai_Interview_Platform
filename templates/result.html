@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Interview Result | InterviewPro{% endblock %}
+
+{% block content %}
+
+<section class="result-section">
+
+    <div class="container">
+
+        <div class="result-header">
+            <span class="tag">PRACTICE COMPLETED</span>
+            <h1>Your Interview Result</h1>
+            <p>Your answer has been saved successfully.</p>
+        </div>
+
+        <div class="result-card">
+
+            <div class="result-category">
+                Category: {{ interview.category }}
+            </div>
+
+            <h2>Interview Question</h2>
+
+            <div class="answer-box">
+                {{ interview.question }}
+            </div>
+
+            <h2>Your Submitted Answer</h2>
+
+            <div class="answer-box">
+                {{ interview.answer }}
+            </div>
+
+            <div class="evaluation-box">
+
+                <h3>Evaluation Status</h3>
+
+                <p>
+                    {% if interview.score is not none %}
+                        Score: {{ interview.score }}/10
+                    {% else %}
+                        AI evaluation is not enabled yet.
+                    {% endif %}
+                </p>
+
+                <p>{{ interview.feedback }}</p>
+
+            </div>
+
+            <div class="practice-actions">
+
+                <a href="/dashboard" class="btn btn-primary">
+                    Practice Again
+                </a>
+
+                <a href="/history" class="btn btn-light">
+                    View History
+                </a>
+
+
+
+                <a href="/result/{{ interview.id }}/edit"
+                 class="btn btn-primary">
+                      Edit Answer
+                </a>
+
+                <a href="/interview/{{ interview.category }}/next/{{ interview.id }}"
+                 class="btn btn-primary">
+                      Next Question →
+                </a>
+                
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

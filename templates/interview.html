@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Interview Practice | InterviewPro{% endblock %}
+
+{% block content %}
+
+<section class="practice-section">
+
+    <div class="container">
+
+        <div class="practice-header">
+            <span class="tag">INTERVIEW PRACTICE</span>
+            <h1>{{ category }} Interview</h1>
+            <p>Read the question carefully and write your answer.</p>
+        </div>
+
+        <div class="practice-card">
+
+            <div class="question-header">
+                <span class="question-number">INTERVIEW QUESTION</span>
+                <span class="category-badge">{{ category }}</span>
+            </div>
+
+            <h2>{{ question }}</h2>
+
+            <form action="/interview/{{ category }}" method="POST">
+
+                <input
+                    type="hidden"
+                    name="question"
+                    value="{{ question }}"
+                >
+
+                <div class="form-group">
+
+                    <label for="answer">Your Answer</label>
+
+                    <textarea
+                        id="answer"
+                        name="answer"
+                        rows="10"
+                        placeholder="Write your answer here..."
+                        required
+                    ></textarea>
+
+                </div>
+
+                <div class="practice-actions">
+
+                    <a href="/dashboard" class="btn btn-light">
+                        Back to Dashboard
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Submit Answer
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

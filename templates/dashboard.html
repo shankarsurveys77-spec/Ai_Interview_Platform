@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | InterviewPro{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="dashboard-welcome">
+
+            <div>
+                <span class="tag">YOUR PERSONAL WORKSPACE</span>
+
+                <h1>Welcome, {{ user.name }}!</h1>
+
+                <p>Choose a category and start your interview preparation.</p>
+            </div>
+
+            <a href="/history" class="btn btn-outline">
+                View History
+            </a>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">01</div>
+                <p>Total Interview Attempts</p>
+                <h2>{{ total_attempts }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">04</div>
+                <p>Practice Categories</p>
+                <h2>{{ categories|length }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">AI</div>
+                <p>Platform Status</p>
+                <h2 class="status-text">Active</h2>
+            </div>
+
+        </div>
+
+
+        <div class="section-heading dashboard-heading">
+            <span class="tag">INTERVIEW PRACTICE</span>
+            <h2>Select Your Category</h2>
+            <p>Practice questions according to your technical skills.</p>
+        </div>
+
+
+        <div class="category-grid">
+
+            {% for category in categories %}
+
+            <div class="category-card">
+
+                <div class="category-icon purple">
+                    {{ category[:2] }}
+                </div>
+
+                <h3>{{ category }}</h3>
+
+                <p>
+                    Improve your {{ category }} interview knowledge
+                    through practice questions.
+                </p>
+
+                <a href="/interview/{{ category }}" class="btn btn-primary">
+                    Start Practice
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="section-heading dashboard-heading">
+            <h2>Recent Practice</h2>
+            <p>Your latest interview attempts.</p>
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Question</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in recent_attempts %}
+
+                    <tr>
+                        <td>{{ item.category }}</td>
+
+                        <td>{{ item.question }}</td>
+
+                        <td>
+                            {{ item.created_at.strftime('%d-%m-%Y') }}
+                        </td>
+
+                        <td>
+                            <a href="/result/{{ item.id }}" class="table-link">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            No interview attempts yet. Start practicing!
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
