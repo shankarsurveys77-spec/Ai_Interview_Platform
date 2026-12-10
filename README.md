@@ -1,10 +1,10 @@
-🎯 AI Interview Practice Platform
+🎯 AI Interview  Platform
 
-A web-based Interview Practice Platform developed using Python and FastAPI. This project helps students and job seekers prepare for technical interviews by practicing questions, submitting answers, evaluating performance, and tracking interview history.
+A web-based Interview  Platform developed using Python and FastAPI. This project helps students and job seekers prepare for technical interviews by practicing questions, submitting answers, evaluating performance, and tracking interview history.
 
 🚀 Project Overview
 
-The AI Interview Practice Platform provides an interactive environment for candidates to improve their technical interview skills.
+The AI Interview Platform provides an interactive environment for candidates to improve their technical interview skills.
 
 Users can register, log in, select interview categories, practice questions, submit answers, view results, and track their previous interview attempts.
 
